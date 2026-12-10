@@ -28,9 +28,9 @@ Before trusting the harness on CVs, it runs on two public datasets with human re
 | nDCG@10 (95% CI) | SciFact (300 queries) | NFCorpus (323 queries) |
 |---|---:|---:|
 | BM25 | 0.652 [0.606, 0.698] | 0.307 [0.273, 0.341] |
-| MiniLM dense | 0.648 [0.603, 0.693] | 0.319 [0.285, 0.352] |
-| Hybrid (RRF) | 0.684 [0.639, 0.727] | 0.334 [0.300, 0.369] |
-| Hybrid + cross-encoder | 0.685 [0.640, 0.729] | 0.352 [0.318, 0.388] |
+| MiniLM dense | 0.648 [0.603, 0.693] | 0.318 [0.284, 0.352] |
+| Hybrid (RRF) | 0.684 [0.639, 0.727] | 0.334 [0.300, 0.368] |
+| Hybrid + cross-encoder | 0.685 [0.640, 0.729] | 0.352 [0.317, 0.388] |
 | BM25, published (BEIR paper) | 0.665 | 0.325 |
 | BM25 + cross-encoder, published (BEIR paper; different first stage) | 0.688 | 0.350 |
 
@@ -38,9 +38,9 @@ Paired bootstrap over queries; an interval that excludes 0 is a real difference 
 
 | Paired difference in nDCG@10 (95% CI) | SciFact | NFCorpus |
 |---|---:|---:|
-| Hybrid minus BM25 | +0.032 [+0.010, +0.053] | +0.027 [+0.014, +0.041] |
-| Hybrid minus dense | +0.036 [+0.007, +0.064] | +0.015 [+0.001, +0.031] |
-| Dense minus BM25 | -0.004 [-0.042, +0.034] | +0.012 [-0.011, +0.034] |
+| Hybrid minus BM25 | +0.032 [+0.010, +0.053] | +0.027 [+0.014, +0.040] |
+| Hybrid minus dense | +0.036 [+0.007, +0.064] | +0.016 [+0.002, +0.031] |
+| Dense minus BM25 | -0.004 [-0.042, +0.034] | +0.011 [-0.012, +0.033] |
 | Cross-encoder rerank minus hybrid | +0.001 [-0.028, +0.031] | +0.018 [+0.005, +0.032] |
 <!-- END:beir -->
 
@@ -77,11 +77,11 @@ Per query on the SciFact corpus, one process, models already loaded.
 <!-- BEGIN:latency -->
 | Per query, ms | CPU p50 | CPU p95 | GPU p50 | GPU p95 |
 |---|---:|---:|---:|---:|
-| BM25 | 11 | 20 | 13 | 22 |
-| Dense (embed query + dot product) | 8 | 13 | 6 | 9 |
-| Hybrid | 29 | 89 | 29 | 45 |
-| Hybrid + cross-encoder, top 20 | 1033 | 1199 | 152 | 171 |
-| Hybrid + cross-encoder, top 100 | 4966 | 5607 | 636 | 660 |
+| BM25 | 11 | 20 | 12 | 21 |
+| Dense (embed query + dot product) | 8 | 13 | 9 | 13 |
+| Hybrid | 29 | 89 | 30 | 52 |
+| Hybrid + cross-encoder, top 20 | 1033 | 1199 | 70 | 87 |
+| Hybrid + cross-encoder, top 100 | 4966 | 5607 | 229 | 251 |
 <!-- END:latency -->
 
 Reranking is the expensive stage: 100 candidates cost far more than the whole first-stage search.
@@ -102,7 +102,7 @@ Run that produced the tables:
 - Models: all-MiniLM-L6-v2 @ 1110a243, ms-marco-MiniLM-L-6-v2 @ 233902d2
 - BEIR data revisions: SciFact b3b53356, seed 0
 - Latency: 50 queries after 5 warm-up queries, 3 repeats, SciFact corpus (5183 documents), 12 torch threads
-- Index build: BM25 0.4 s; MiniLM embeds 46 documents/s on CPU, 355/s on GPU
+- Index build: BM25 0.4 s; MiniLM embeds 46 documents/s on CPU, 373/s on GPU
 <!-- END:runinfo -->
 
 ## Limits
@@ -111,6 +111,7 @@ Run that produced the tables:
 - Pools are small (about 5 jobs per resume), so the benchmark tests ordering within a judged set, not search over a whole job board.
 - MiniLM reads about 256 tokens and the cross-encoder 512, so long resumes are truncated; BM25 sees all of the text.
 - The latency numbers come from one laptop. BM25 runs on the CPU in both latency runs, so its CPU and GPU rows should match; small gaps between them are run-to-run noise. An earlier run, made while other work was using the machine, showed BM25 at 30 ms on the GPU run against 14 ms on the CPU run, which is why the final run uses an idle machine.
+- On a GPU the cross-encoder runs in half precision (fp16). On SciFact it ranks all 300 queries identically to full precision and runs about 3 times faster. Embeddings computed on a GPU are not bit-identical from run to run, which moved the NFCorpus dense mean by about 0.001 between two fresh runs; the intervals are an order of magnitude wider.
 
 ## Run the app
 
