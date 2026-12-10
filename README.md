@@ -77,11 +77,11 @@ Per query on the SciFact corpus, one process, models already loaded.
 <!-- BEGIN:latency -->
 | Per query, ms | CPU p50 | CPU p95 | GPU p50 | GPU p95 |
 |---|---:|---:|---:|---:|
-| BM25 | 14 | 32 | 30 | 63 |
-| Dense (embed query + dot product) | 11 | 16 | 10 | 11 |
-| Hybrid | 34 | 92 | 34 | 51 |
-| Hybrid + cross-encoder, top 20 | 1186 | 1498 | 261 | 325 |
-| Hybrid + cross-encoder, top 100 | 6950 | 8449 | 1143 | 1228 |
+| BM25 | 11 | 20 | 13 | 22 |
+| Dense (embed query + dot product) | 8 | 13 | 6 | 9 |
+| Hybrid | 29 | 89 | 29 | 45 |
+| Hybrid + cross-encoder, top 20 | 1033 | 1199 | 152 | 171 |
+| Hybrid + cross-encoder, top 100 | 4966 | 5607 | 636 | 660 |
 <!-- END:latency -->
 
 Reranking is the expensive stage: 100 candidates cost far more than the whole first-stage search.
@@ -102,7 +102,7 @@ Run that produced the tables:
 - Models: all-MiniLM-L6-v2 @ 1110a243, ms-marco-MiniLM-L-6-v2 @ 233902d2
 - BEIR data revisions: SciFact b3b53356, seed 0
 - Latency: 50 queries after 5 warm-up queries, 3 repeats, SciFact corpus (5183 documents), 12 torch threads
-- Index build: BM25 0.4 s; MiniLM embeds 38 documents/s on CPU, 223/s on GPU
+- Index build: BM25 0.4 s; MiniLM embeds 46 documents/s on CPU, 355/s on GPU
 <!-- END:runinfo -->
 
 ## Limits
