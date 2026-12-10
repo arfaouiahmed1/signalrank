@@ -110,7 +110,7 @@ Run that produced the tables:
 - The fit labels have no documented procedure. A single-author [preprint](https://www.researchsquare.com/article/rs-11697563) (not peer reviewed) relabelled 150 pairs blind and found weak agreement with them (κ = 0.32), and found that a model that never sees the job reaches an AUC of 0.73 against the labels. Treat them as a noisy reference, not ground truth.
 - Pools are small (about 5 jobs per resume), so the benchmark tests ordering within a judged set, not search over a whole job board.
 - MiniLM reads about 256 tokens and the cross-encoder 512, so long resumes are truncated; BM25 sees all of the text.
-- The latency numbers come from one laptop. BM25 runs on the CPU in both latency runs yet its timings differ between them; I have not explained why.
+- The latency numbers come from one laptop. BM25 runs on the CPU in both latency runs, so its CPU and GPU rows should match; small gaps between them are run-to-run noise. An earlier run, made while other work was using the machine, showed BM25 at 30 ms on the GPU run against 14 ms on the CPU run, which is why the final run uses an idle machine.
 
 ## Run the app
 
