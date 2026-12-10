@@ -1,0 +1,70 @@
+{
+ "dataset": "scifact",
+ "n_docs": 5183,
+ "queries": 50,
+ "warmup_queries": 5,
+ "repeats": 3,
+ "torch_threads": 12,
+ "setup": {
+  "bm25_index_build_s": 0.4275592320045689,
+  "embed_docs_per_s": 37.75262810196571
+ },
+ "pipelines": {
+  "bm25": {
+   "p50_ms": 14.412466502108146,
+   "p95_ms": 32.14542470304874,
+   "mean_ms": 15.97348473907914,
+   "n": 150
+  },
+  "dense": {
+   "p50_ms": 10.574214495136403,
+   "p95_ms": 15.688780495111123,
+   "mean_ms": 11.353749326760104,
+   "n": 150
+  },
+  "hybrid": {
+   "p50_ms": 33.84202849701978,
+   "p95_ms": 91.70182135640061,
+   "mean_ms": 39.08309922010327,
+   "n": 150
+  },
+  "hybrid+ce@20": {
+   "p50_ms": 1186.116728502384,
+   "p95_ms": 1497.5983560936581,
+   "mean_ms": 1215.6385254122627,
+   "n": 150
+  },
+  "hybrid+ce@100": {
+   "p50_ms": 6949.909310998919,
+   "p95_ms": 8448.619499746559,
+   "mean_ms": 7053.708245513651,
+   "n": 150
+  }
+ },
+ "manifest": {
+  "python": "3.12.16",
+  "packages": {
+   "torch": "2.4.1",
+   "sentence-transformers": "3.2.1",
+   "transformers": "4.45.2",
+   "numpy": "1.26.4",
+   "rank-bm25": "0.2.2",
+   "huggingface-hub": "0.26.2"
+  },
+  "hardware": {
+   "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+   "logical_cores": 16,
+   "ram_gb": 15.3,
+   "device": "cpu",
+   "gpu": null
+  },
+  "seed": 0,
+  "git_commit": "1c8ff37",
+  "models": {
+   "embed": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+   "cross_encoder": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+   "device": "cpu"
+  },
+  "rerank_depth": 100
+ }
+}

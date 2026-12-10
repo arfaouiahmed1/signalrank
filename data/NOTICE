@@ -1,0 +1,3 @@
+jobs.jsonl contains a sample of lukebarousse/data_jobs (Luke Barousse), licensed under Apache License 2.0,
+https://huggingface.co/datasets/lukebarousse/data_jobs. The sample keeps title, company, location, country,
+remote flag and skills; it is not modified in meaning.

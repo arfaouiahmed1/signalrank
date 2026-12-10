@@ -1,0 +1,70 @@
+{
+ "dataset": "scifact",
+ "n_docs": 5183,
+ "queries": 50,
+ "warmup_queries": 5,
+ "repeats": 3,
+ "torch_threads": 12,
+ "setup": {
+  "bm25_index_build_s": 0.7236133400001563,
+  "embed_docs_per_s": 223.18317127094917
+ },
+ "pipelines": {
+  "bm25": {
+   "p50_ms": 30.254574507125653,
+   "p95_ms": 62.500058599835015,
+   "mean_ms": 33.28998675909437,
+   "n": 150
+  },
+  "dense": {
+   "p50_ms": 9.57127349829534,
+   "p95_ms": 11.110295197431697,
+   "mean_ms": 9.733886140359877,
+   "n": 150
+  },
+  "hybrid": {
+   "p50_ms": 33.565606994670816,
+   "p95_ms": 51.31652424897765,
+   "mean_ms": 34.49349347996758,
+   "n": 150
+  },
+  "hybrid+ce@20": {
+   "p50_ms": 260.530749001191,
+   "p95_ms": 324.52375594584737,
+   "mean_ms": 268.07165146630723,
+   "n": 150
+  },
+  "hybrid+ce@100": {
+   "p50_ms": 1143.0164150006021,
+   "p95_ms": 1228.3884796488562,
+   "mean_ms": 1147.1615733596263,
+   "n": 150
+  }
+ },
+ "manifest": {
+  "python": "3.12.16",
+  "packages": {
+   "torch": "2.4.1",
+   "sentence-transformers": "3.2.1",
+   "transformers": "4.45.2",
+   "numpy": "1.26.4",
+   "rank-bm25": "0.2.2",
+   "huggingface-hub": "0.26.2"
+  },
+  "hardware": {
+   "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+   "logical_cores": 16,
+   "ram_gb": 15.3,
+   "device": "cuda:0",
+   "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "seed": 0,
+  "git_commit": "1c8ff37",
+  "models": {
+   "embed": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+   "cross_encoder": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+   "device": "cuda:0"
+  },
+  "rerank_depth": 100
+ }
+}

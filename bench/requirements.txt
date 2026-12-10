@@ -1,0 +1,2 @@
+-r ../backend/requirements-full.txt
+pyarrow==17.0.0

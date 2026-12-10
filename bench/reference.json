@@ -1,0 +1,7 @@
+{
+  "bm25_ndcg@10": {"scifact": 0.665, "nfcorpus": 0.325},
+  "bm25_plus_cross_encoder_ndcg@10": {"scifact": 0.688, "nfcorpus": 0.350},
+  "source": "Thakur et al., BEIR (NeurIPS 2021 Datasets and Benchmarks), arXiv:2104.08663, Table 2 (nDCG@10, zero-shot). BM25 is the first column, BM25+CE the last.",
+  "verified_against_primary_table": true,
+  "note": "BM25+CE reranks BM25's top 100; this repo reranks a hybrid top 100, so that row is context, not a like-for-like target."
+}

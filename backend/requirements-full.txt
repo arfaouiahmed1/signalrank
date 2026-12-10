@@ -1,0 +1,7 @@
+# API with the models. torch from PyPI is the CUDA build and also runs on CPU;
+# for a smaller CPU-only install add --extra-index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch==2.4.1
+sentence-transformers==3.2.1
+transformers==4.45.2
+huggingface_hub==0.26.2

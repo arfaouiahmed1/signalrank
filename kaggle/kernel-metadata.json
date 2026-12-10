@@ -1,0 +1,11 @@
+{
+  "id": "YOUR_KAGGLE_USERNAME/signalrank-results",
+  "title": "Which stages of a job-ranking pipeline earn their cost?",
+  "code_file": "signalrank-results.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["YOUR_KAGGLE_USERNAME/signalrank-artifacts"]
+}
