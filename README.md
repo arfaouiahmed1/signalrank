@@ -115,10 +115,9 @@ Run that produced the tables:
 
 ## Run the app
 
-Pick a CV, and every job shows its rank after BM25, dense retrieval, fusion and the cross-encoder, so you can see which stage moved it. The Compare view puts the four methods side by side. The Evidence tab shows the tables above, read from the same artifacts.
+Paste a CV and get the ten closest jobs, with one chart underneath showing what each pipeline step adds.
 
-![Ranked list with the rank trail for each job](docs/images/ui_rank.jpg)
-![Four methods side by side](docs/images/ui_compare.jpg)
+![The web app: example CV, ten closest jobs, and a quality chart](docs/images/ui_rank.jpg)
 
 The corpus is 2,000 real postings sampled from [data_jobs](https://huggingface.co/datasets/lukebarousse/data_jobs) (Apache-2.0). That dataset has no description text, so a job is its title, company, location and extracted skills.
 
@@ -128,7 +127,9 @@ make serve                           # API on localhost:8000, first start downlo
 cd frontend && npm install && npm run dev   # UI on localhost:3000
 ```
 
-`docker compose -f infra/docker-compose.yml up --build` starts the same two services; I have not run the Docker build yet.
+`docker compose -f infra/docker-compose.yml up --build` starts the same two services.
+
+Building the frontend with `VITE_DEMO=1` gives a static copy that shows a saved run of the example CV (`make example` refreshes it), for hosts such as GitHub Pages that cannot run the API.
 
 ```bash
 curl -X POST localhost:8000/rank -H 'Content-Type: application/json' \

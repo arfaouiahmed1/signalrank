@@ -27,20 +27,9 @@ jobs:
       - name: Build (GitHub Pages)
         working-directory: frontend
         env:
-          VITE_API_URL: ${{ vars.API_URL }}
+          VITE_DEMO: "1"
+          VITE_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: npm run build
-      - name: Add 404 fallback + security headers
-        run: |
-          cp frontend/dist/index.html frontend/dist/404.html
-          cat > frontend/dist/_headers << 'EOF'
-          /*
-            X-Frame-Options: DENY
-            X-Content-Type-Options: nosniff
-            Referrer-Policy: strict-origin-when-cross-origin
-            Permissions-Policy: geolocation=(), microphone=(), camera=()
-          EOF
-          # extra headers for Pages (Cloudflare-style, also for nginx if used)
-          echo "/*" > frontend/dist/_headers
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist

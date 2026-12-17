@@ -1,0 +1,165 @@
+{
+ "cv": "Machine learning engineer, recent graduate (example CV, not a real person)\n\nSkills: Python, PyTorch, FastAPI, SQL, Docker, information retrieval, sentence-transformers\n\nProjects\n- Semantic search service over internal documents, with an evaluation set\n- Image classification model served behind a REST API\n- Training and evaluation pipeline with experiment tracking\n\nLooking for AI engineer, data scientist or machine learning engineer roles.\n",
+ "jobs": [
+  {
+   "id": 1166,
+   "title": "Graduate Machine Learning Engineer/Data Scientist",
+   "company": "Akkodis",
+   "location": "Leicestershire, UK",
+   "remote": false,
+   "skills": [
+    "python",
+    "azure",
+    "pytorch",
+    "git",
+    "docker"
+   ]
+  },
+  {
+   "id": 1344,
+   "title": "Machine Learning Engineer",
+   "company": "Katalyst Data Management",
+   "location": "Calgary, AB, Canada",
+   "remote": false,
+   "skills": [
+    "python",
+    "sql",
+    "opencv",
+    "tensorflow",
+    "pytorch",
+    "keras",
+    "numpy",
+    "pandas",
+    "linux",
+    "ubuntu",
+    "docker",
+    "git"
+   ]
+  },
+  {
+   "id": 1341,
+   "title": "Machine Learning Engineer",
+   "company": "Govchain",
+   "location": "Anywhere",
+   "remote": true,
+   "skills": [
+    "python",
+    "r",
+    "aws",
+    "azure",
+    "tensorflow",
+    "pytorch",
+    "scikit-learn"
+   ]
+  },
+  {
+   "id": 1342,
+   "title": "Machine Learning Engineer",
+   "company": "Houzz",
+   "location": "Anywhere",
+   "remote": true,
+   "skills": [
+    "python",
+    "java",
+    "golang",
+    "sql",
+    "go",
+    "c++",
+    "redis",
+    "tensorflow",
+    "pytorch"
+   ]
+  },
+  {
+   "id": 1343,
+   "title": "Machine Learning Engineer",
+   "company": "Innovation Dooel",
+   "location": "Anywhere",
+   "remote": true,
+   "skills": [
+    "python",
+    "keras",
+    "pytorch"
+   ]
+  },
+  {
+   "id": 1111,
+   "title": "Entry Level  Machine Learning Engineer",
+   "company": "SkyRecruitment LLC",
+   "location": "Anywhere",
+   "remote": true,
+   "skills": [
+    "python",
+    "java",
+    "c++",
+    "tensorflow",
+    "pytorch",
+    "hadoop",
+    "spark"
+   ]
+  },
+  {
+   "id": 952,
+   "title": "Data Scientist / Machine Learning Engineer",
+   "company": "Minden International Pte. Ltd.",
+   "location": "Singapore",
+   "remote": false,
+   "skills": [
+    "python",
+    "java",
+    "scala",
+    "pyspark",
+    "hadoop",
+    "spark",
+    "tensorflow",
+    "keras",
+    "pytorch"
+   ]
+  },
+  {
+   "id": 1768,
+   "title": "Senior Machine Learning Engineer / Adversarial",
+   "company": "Jobot",
+   "location": "San Francisco, CA",
+   "remote": false,
+   "skills": [
+    "python",
+    "r",
+    "java",
+    "tensorflow",
+    "pytorch"
+   ]
+  },
+  {
+   "id": 1763,
+   "title": "Senior Machine Learning Engineer",
+   "company": "Sievo",
+   "location": "Helsinki, Finland",
+   "remote": false,
+   "skills": [
+    "python",
+    "sql",
+    "azure",
+    "tensorflow",
+    "pytorch",
+    "scikit-learn",
+    "excel",
+    "github"
+   ]
+  },
+  {
+   "id": 1337,
+   "title": "Machine Learning Engineer",
+   "company": "Aegasis Labs",
+   "location": "Lahore, Pakistan",
+   "remote": false,
+   "skills": [
+    "python",
+    "redis",
+    "tensorflow",
+    "github",
+    "kubernetes"
+   ]
+  }
+ ]
+}

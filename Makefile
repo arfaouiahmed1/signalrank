@@ -1,7 +1,7 @@
 # Steps must run in order, and latency timings need an otherwise idle machine, even under make -j.
 .NOTPARALLEL:
 
-.PHONY: jobs serve test lint docker-up docker-down clean bench-env beir latency cvjob readme check reproduce
+.PHONY: example jobs serve test lint docker-up docker-down clean bench-env beir latency cvjob readme check reproduce
 
 
 PY := .venv/bin/python
@@ -54,3 +54,7 @@ check:
 	python3 scripts/make_readme.py --check
 
 reproduce: bench-env beir latency cvjob readme check
+
+# Saved run of the example CV, shown by the web app when it has no API (VITE_DEMO=1).
+example:
+	PYTHONPATH=backend:. $(PY) scripts/make_example.py
