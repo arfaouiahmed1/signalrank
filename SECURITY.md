@@ -13,7 +13,7 @@ Report vulnerabilities through GitHub's private vulnerability reporting (the rep
 
 ## Automated checks
 
-`.github/workflows/security.yml` runs CodeQL, dependency review, `pip-audit`, `npm audit`, gitleaks and a Trivy image scan. The `pip-audit` and `npm audit` steps report but do not fail the build.
+CI runs the linter, the tests and the result checks. A security workflow (`.github/workflows/security.yml`: CodeQL, dependency review, `pip-audit`, `npm audit`, gitleaks, Trivy) is in the repository but is **currently disabled**, so none of those scans run.
 
 ## Known limits
 
