@@ -1,0 +1,8 @@
+scripts:
+  setup: |
+    cd /d backend
+    uv venv --clear --python 3.12 .venv || exit /b 1
+    uv pip install --python .venv\Scripts\python.exe -r requirements.txt || exit /b 1
+    cd /d "%ORCA_WORKTREE_PATH%\frontend"
+    call npm ci || exit /b 1
+    cd /d "%ORCA_WORKTREE_PATH%"
